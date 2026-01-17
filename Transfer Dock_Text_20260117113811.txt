@@ -1,0 +1,1019 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuikuk Union | Official Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0f766e;
+            --dark: #1f2937;
+            --light: #f8fafc;
+            --gray: #6b7280;
+            --gray-light: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            background: white;
+            color: var(--primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.2s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            opacity: 0.9;
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+        }
+        
+        .language-selector {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .login-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .login-btn:hover {
+            background: #f0f9ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 64, 175, 0.9), rgba(30, 64, 175, 0.8)), url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .view-all:hover {
+            text-decoration: underline;
+        }
+        
+        /* Notifications Section */
+        .notifications-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .notification-card {
+            border: 1px solid var(--gray-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.2s;
+        }
+        
+        .notification-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        .notification-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .notification-type {
+            background: var(--primary-light);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .notification-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .notification-content {
+            color: var(--dark);
+            margin-top: 0.8rem;
+        }
+        
+        /* Quick Links */
+        .quick-links-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .quick-link-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .quick-link-card:hover {
+            background: #eff6ff;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+        }
+        
+        .quick-link-icon {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .quick-link-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Admin Panel Styles */
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .admin-sidebar {
+            width: 250px;
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem 0;
+        }
+        
+        .admin-sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .admin-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .admin-nav {
+            padding: 0 1rem;
+        }
+        
+        .admin-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
+        }
+        
+        .admin-nav-item:hover, .admin-nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .admin-main {
+            flex: 1;
+            padding: 2rem;
+            background: #f1f5f9;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .admin-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .admin-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+        }
+        
+        .admin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .admin-card-desc {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .admin-card-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .admin-card-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Notifications Page */
+        .notifications-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .search-box {
+            background: white;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 300px;
+        }
+        
+        .search-input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .filter-dropdown {
+            background: white;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            color: var(--dark);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .footer-made {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .admin-container {
+                flex-direction: column;
+            }
+            
+            .admin-sidebar {
+                width: 100%;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .container, .admin-main {
+                padding: 0 1rem;
+            }
+            
+            .quick-links-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .notifications-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .success-message {
+            background: var(--success);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <!-- Public Website (Default View) -->
+    <div id="publicWebsite">
+        <header class="header">
+            <div class="header-container">
+                <div class="logo-container">
+                    <div class="logo">
+                        <div class="logo-icon">TU</div>
+                        <span>Tuikuk Union</span>
+                    </div>
+                </div>
+                
+                <nav class="nav">
+                    <div class="nav-links">
+                        <a href="#" class="nav-link active">Home</a>
+                        <a href="#" class="nav-link">About</a>
+                        <a href="#" class="nav-link">Who's Who</a>
+                        <a href="#" class="nav-link">Notifications/Orders</a>
+                        <a href="#" class="nav-link">Constitution</a>
+                        <a href="#" class="nav-link">Laws/Rules</a>
+                        <div class="language-selector">
+                            <i class="fas fa-globe"></i>
+                            <span>English</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    
+                    <button class="login-btn" onclick="showAdminPanel()">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                </nav>
+            </div>
+        </header>
+        
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Tuikuk Union</h1>
+                <p>Official Portal for Community Information and Governance</p>
+            </div>
+        </section>
+        
+        <div class="container">
+            <!-- Recent Notifications -->
+            <div class="notifications-section">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Notifications</h2>
+                    <a href="#" class="view-all">
+                        View All Notifications
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="notification-card">
+                    <div class="notification-header">
+                        <h3 class="notification-title">Important Community Update</h3>
+                        <span class="notification-type">NOTIFICATION</span>
+                    </div>
+                    <div class="notification-date">1/17/2026</div>
+                    <div class="notification-content">
+                        Dear members, this is an important update regarding upcoming community events. Please attend the monthly meeting on January 25th at the community hall.
+                    </div>
+                </div>
+                
+                <div class="notification-card">
+                    <div class="notification-header">
+                        <h3 class="notification-title">New Development Project</h3>
+                        <span class="notification-type">ORDER</span>
+                    </div>
+                    <div class="notification-date">1/15/2026</div>
+                    <div class="notification-content">
+                        The council has approved the new community center construction. Work will begin next month.
+                    </div>
+                </div>
+                
+                <div class="notification-card">
+                    <div class="notification-header">
+                        <h3 class="notification-title">Tax Collection Schedule</h3>
+                        <span class="notification-type">ANNOUNCEMENT</span>
+                    </div>
+                    <div class="notification-date">1/10/2026</div>
+                    <div class="notification-content">
+                        Quarterly tax collection will take place from January 20th to 30th. Please pay at the union office.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="quick-links-section">
+                <h2 class="section-title">Quick Links</h2>
+                
+                <div class="quick-links-grid">
+                    <div class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="quick-link-title">Settings</div>
+                    </div>
+                    
+                    <div class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="quick-link-title">My Profile</div>
+                    </div>
+                    
+                    <div class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="quick-link-title">Community Chat</div>
+                    </div>
+                    
+                    <div class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="quick-link-title">Events Calendar</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>© 2026 Tuikuk Union. All rights reserved.</p>
+            <div class="footer-made">
+                <span>Made with</span>
+                <i class="fas fa-heart" style="color: #ef4444;"></i>
+                <span>by Emergent</span>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Admin Panel (Hidden by Default) -->
+    <div id="adminPanel" class="hidden">
+        <div class="admin-container">
+            <aside class="admin-sidebar">
+                <div class="admin-sidebar-header">
+                    <div class="admin-logo">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Admin Panel</span>
+                    </div>
+                </div>
+                
+                <nav class="admin-nav">
+                    <a href="#" class="admin-nav-item active">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#notificationsAdmin" class="admin-nav-item" onclick="showAdminSection('notificationsAdmin')">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </a>
+                    <a href="#whoswhoAdmin" class="admin-nav-item" onclick="showAdminSection('whoswhoAdmin')">
+                        <i class="fas fa-users"></i>
+                        <span>Who's Who</span>
+                    </a>
+                    <a href="#pagesAdmin" class="admin-nav-item" onclick="showAdminSection('pagesAdmin')">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Pages</span>
+                    </a>
+                </nav>
+            </aside>
+            
+            <main class="admin-main">
+                <!-- Admin Dashboard -->
+                <div id="adminDashboard">
+                    <div class="admin-header">
+                        <h1 class="admin-title">Dashboard</h1>
+                        <button class="logout-btn" onclick="showPublicWebsite()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                    
+                    <div class="success-message">
+                        <span><i class="fas fa-check-circle"></i> Login successful!</span>
+                        <button class="close-btn" onclick="this.parentElement.style.display='none'">×</button>
+                    </div>
+                    
+                    <h2 style="margin-bottom: 1.5rem;">Welcome to Admin Dashboard</h2>
+                    
+                    <div class="admin-cards">
+                        <div class="admin-card">
+                            <h3 class="admin-card-title">Manage Notifications</h3>
+                            <p class="admin-card-desc">Create and manage official notifications and orders</p>
+                            <button class="admin-card-btn" onclick="showAdminSection('notificationsAdmin')">
+                                <i class="fas fa-edit"></i>
+                                Manage
+                            </button>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <h3 class="admin-card-title">Who's Who</h3>
+                            <p class="admin-card-desc">Manage leadership profiles and member information</p>
+                            <button class="admin-card-btn" onclick="showAdminSection('whoswhoAdmin')">
+                                <i class="fas fa-users"></i>
+                                Manage
+                            </button>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <h3 class="admin-card-title">Edit Pages</h3>
+                            <p class="admin-card-desc">Update About, Constitution, and Laws pages</p>
+                            <button class="admin-card-btn" onclick="showAdminSection('pagesAdmin')">
+                                <i class="fas fa-file-alt"></i>
+                                Manage
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notifications Admin Section -->
+                <div id="notificationsAdmin" class="hidden">
+                    <div class="admin-header">
+                        <h1 class="admin-title">Notifications & Orders</h1>
+                        <button class="logout-btn" onclick="showPublicWebsite()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                    
+                    <p style="margin-bottom: 2rem; color: var(--gray);">Official announcements and documents</p>
+                    
+                    <div class="notifications-header">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" class="search-input" placeholder="Search notifications...">
+                        </div>
+                        
+                        <div class="filter-dropdown">
+                            <span>All Types</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-card">
+                        <div class="notification-header">
+                            <h3 class="notification-title">Important Community Update</h3>
+                            <span class="notification-type">NOTIFICATION</span>
+                        </div>
+                        <div class="notification-date">1/17/2026</div>
+                        <div class="notification-content">
+                            Dear members, this is an important update regarding upcoming community events. Please attend the monthly meeting on January 25th at the community hall.
+                        </div>
+                        <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                            <button class="admin-card-btn" style="background: var(--success);">
+                                <i class="fas fa-edit"></i>
+                                Edit
+                            </button>
+                            <button class="admin-card-btn" style="background: var(--danger);">
+                                <i class="fas fa-trash"></i>
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-card">
+                        <div class="notification-header">
+                            <h3 class="notification-title">New Development Project</h3>
+                            <span class="notification-type">ORDER</span>
+                        </div>
+                        <div class="notification-date">1/15/2026</div>
+                        <div class="notification-content">
+                            The council has approved the new community center construction. Work will begin next month.
+                        </div>
+                        <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                            <button class="admin-card-btn" style="background: var(--success);">
+                                <i class="fas fa-edit"></i>
+                                Edit
+                            </button>
+                            <button class="admin-card-btn" style="background: var(--danger);">
+                                <i class="fas fa-trash"></i>
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button class="admin-card-btn" style="margin-top: 2rem;">
+                        <i class="fas fa-plus"></i>
+                        Add New Notification
+                    </button>
+                </div>
+                
+                <!-- Who's Who Admin Section -->
+                <div id="whoswhoAdmin" class="hidden">
+                    <div class="admin-header">
+                        <h1 class="admin-title">Who's Who Management</h1>
+                        <button class="logout-btn" onclick="showPublicWebsite()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                    
+                    <div class="admin-cards" style="margin-top: 2rem;">
+                        <div class="admin-card">
+                            <h3 class="admin-card-title">President</h3>
+                            <p class="admin-card-desc">Current: John Smith</p>
+                            <button class="admin-card-btn">
+                                <i class="fas fa-edit"></i>
+                                Edit Profile
+                            </button>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <h3 class="admin-card-title">Vice President</h3>
+                            <p class="admin-card-desc">Current: Jane Doe</p>
+                            <button class="admin-card-btn">
+                                <i class="fas fa-edit"></i>
+                                Edit Profile
+                            </button>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <h3 class="admin-card-title">Secretary</h3>
+                            <p class="admin-card-desc">Current: Robert Johnson</p>
+                            <button class="admin-card-btn">
+                                <i class="fas fa-edit"></i>
+                                Edit Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pages Admin Section -->
+                <div id="pagesAdmin" class="hidden">
+                    <div class="admin-header">
+                        <h1 class="admin-title">Page Management</h1>
+                        <button class="logout-btn" onclick="showPublicWebsite()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                    
+                    <div class="admin-cards" style="margin-top: 2rem;">
+                        <div class="admin-card">
+                            <h3 class="admin-card-title">About Page</h3>
+                            <p class="admin-card-desc">Update information about Tuikuk Union</p>
+                            <button class="admin-card-btn">
+                                <i class="fas fa-edit"></i>
+                                Edit Page
+                            </button>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <h3 class="admin-card-title">Constitution</h3>
+                            <p class="admin-card-desc">Edit the official constitution document</p>
+                            <button class="admin-card-btn">
+                                <i class="fas fa-edit"></i>
+                                Edit Page
+                            </button>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <h3 class="admin-card-title">Laws & Rules</h3>
+                            <p class="admin-card-desc">Update laws and community rules</p>
+                            <button class="admin-card-btn">
+                                <i class="fas fa-edit"></i>
+                                Edit Page
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Toggle between public website and admin panel
+        function showAdminPanel() {
+            document.getElementById('publicWebsite').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('hidden');
+            showAdminSection('adminDashboard');
+        }
+        
+        function showPublicWebsite() {
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('publicWebsite').classList.remove('hidden');
+        }
+        
+        // Show specific admin sections
+        function showAdminSection(sectionId) {
+            // Hide all admin sections
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('notificationsAdmin').classList.add('hidden');
+            document.getElementById('whoswhoAdmin').classList.add('hidden');
+            document.getElementById('pagesAdmin').classList.add('hidden');
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.admin-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Add active class to clicked nav item
+            if (sectionId === 'notificationsAdmin') {
+                document.querySelector('.admin-nav a[href="#notificationsAdmin"]').classList.add('active');
+            } else if (sectionId === 'whoswhoAdmin') {
+                document.querySelector('.admin-nav a[href="#whoswhoAdmin"]').classList.add('active');
+            } else if (sectionId === 'pagesAdmin') {
+                document.querySelector('.admin-nav a[href="#pagesAdmin"]').classList.add('active');
+            } else {
+                document.querySelector('.admin-nav .admin-nav-item').classList.add('active');
+            }
+        }
+        
+        // Quick links functionality
+        document.querySelectorAll('.quick-link-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.quick-link-title').textContent;
+                alert(`Opening ${title} section. In a real implementation, this would navigate to the respective page.`);
+            });
+        });
+        
+        // Language selector
+        document.querySelector('.language-selector').addEventListener('click', function() {
+            alert('Language selector clicked. In a real implementation, this would show a dropdown with language options.');
+        });
+        
+        // Search functionality
+        document.querySelector('.search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                alert(`Searching for: "${this.value}". In a real implementation, this would filter notifications.`);
+            }
+        });
+        
+        // Filter dropdown
+        document.querySelector('.filter-dropdown').addEventListener('click', function() {
+            alert('Filter dropdown clicked. In a real implementation, this would show filter options.');
+        });
+    </script>
+</body>
+</html>
+```
